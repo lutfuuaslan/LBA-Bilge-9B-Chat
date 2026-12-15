@@ -45,10 +45,15 @@ Same harness, same machine, Q8_0 GGUF of each model.
 | HellaSwag-TR | **73.0** | 64.3 | in progress |
 | PIQA-TR | **74.3** | 73.4 | in progress |
 | TurkishMMLU | **40.9** | 39.0 | in progress |
+| ARC-TR, BİLGEM format† | 73.0 | 73.0 | in progress |
+| TurkishMMLU, letter format† | **38.2** | 35.9 | in progress |
 | GSM8K-TR | 59.7%* | **61.3%** | in progress |
 
 \* Measured with repetition penalty 1.0. The base GGUF file stores a default of 1.1, which penalises the repeated
 numbers a worked solution needs and pushes the base score close to zero; set the penalty explicitly.
+
+† Same questions shown with labelled options and scored on the answer letter, as in the format of the BİLGEM
+dataset cards. With this format ARC-TR scores are much higher for every model.
 
 Chat behaviour, measured with Transformers in 4-bit on 30 hand-written prompts, identity questions and 200 apostrophe
 prompts (one seed). v1 was the first chat version.
@@ -92,8 +97,8 @@ KL divergence (KLD) from BF16, measured on held-out chat text; speed on a laptop
 | BF16 | 18.07 | 0 | 55.98 | | |
 | Q8_0 | 9.60 | 0.0015 | 56.18 | 61.26 | 58 |
 | Q4_K_M | 5.53 | 0.0156 | 56.25 | 60.12 | 90 |
-| Q4_K_S | 5.27 | 0.0172 | 56.16 | | 93 |
-| IQ4_XS | 5.00 | 0.0184 | 55.43 | | 102 |
+| Q4_K_S | 5.27 | 0.0172 | 56.16 | 60.20 | 93 |
+| IQ4_XS | 5.00 | 0.0184 | 55.43 | 62.24 | 102 |
 
 - The four quantized files show no measurable loss on the benchmarks. **Q4_K_M is the recommended default.**
 - Before choosing these five, all 23 llama.cpp types were measured. Down to about 4.4 bits per weight nothing is lost;

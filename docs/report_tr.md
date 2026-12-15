@@ -47,10 +47,15 @@ Aynı düzenek, aynı makine, her modelin Q8_0 GGUF dosyası.
 | HellaSwag-TR | **73,0** | 64,3 | sürüyor |
 | PIQA-TR | **74,3** | 73,4 | sürüyor |
 | TurkishMMLU | **40,9** | 39,0 | sürüyor |
+| ARC-TR, BİLGEM biçimi† | 73,0 | 73,0 | sürüyor |
+| TurkishMMLU, harf biçimi† | **38,2** | 35,9 | sürüyor |
 | GSM8K-TR | %59,7* | **%61,3** | sürüyor |
 
 \* Tekrar cezası 1,0 ile ölçüldü. Base GGUF dosyasında varsayılan olarak 1,1 kayıtlı; bu ayar adım adım çözümün
 ihtiyaç duyduğu tekrarlanan sayıları cezalandırıyor ve base skorunu sıfıra yaklaştırıyor. Cezayı açıkça 1,0 verin.
+
+† Aynı sorular, BİLGEM veri seti kartlarındaki biçimde: seçenekler etiketli, puan cevap harfi üzerinden. Bu biçimde
+ARC-TR skorları her modelde çok daha yüksek çıkıyor.
 
 Sohbet davranışı: Transformers, 4 bit; 30 elle yazılmış soru, kimlik soruları ve kesme işareti gerektiren 200 istem
 (tek tohum). v1 ilk sohbet sürümüdür.
@@ -95,8 +100,8 @@ KLD, ayrılmış sohbet metni üzerinde ölçülen ve BF16'ya göre hesaplanan K
 | BF16 | 18,07 | 0 | 55,98 | | |
 | Q8_0 | 9,60 | 0,0015 | 56,18 | 61,26 | 58 |
 | Q4_K_M | 5,53 | 0,0156 | 56,25 | 60,12 | 90 |
-| Q4_K_S | 5,27 | 0,0172 | 56,16 | | 93 |
-| IQ4_XS | 5,00 | 0,0184 | 55,43 | | 102 |
+| Q4_K_S | 5,27 | 0,0172 | 56,16 | 60,20 | 93 |
+| IQ4_XS | 5,00 | 0,0184 | 55,43 | 62,24 | 102 |
 
 - Dört nicemlenmiş dosya testlerde ölçülebilir bir kayıp göstermiyor. **Önerilen varsayılan Q4_K_M.**
 - Bu beşi seçilmeden önce llama.cpp'nin 23 türünün hepsi ölçüldü. Ağırlık başına yaklaşık 4,4 bite kadar kayıp yok;
