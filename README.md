@@ -48,7 +48,7 @@ Q8_0 GGUF of each model, same llama.cpp harness and machine.
 | HellaSwag-TR | **73.0** | 64.3 | in progress |
 | PIQA-TR | **74.3** | 73.4 | in progress |
 | TurkishMMLU | **40.9** | 39.0 | in progress |
-| GSM8K-TR, 5-shot | being re-measured | 61.3% | in progress |
+| GSM8K-TR, 5-shot | 59.7% | **61.3%** | in progress |
 | Documents: finds the answer | **48.0%** | 33.5% | in progress |
 | Documents: cites the passage | **39.2%** | 1.5% | in progress |
 | Finishes its answer (30 prompts) | 7 of 30 | 30 of 30 | in progress |

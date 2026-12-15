@@ -45,11 +45,10 @@ Same harness, same machine, Q8_0 GGUF of each model.
 | HellaSwag-TR | **73.0** | 64.3 | in progress |
 | PIQA-TR | **74.3** | 73.4 | in progress |
 | TurkishMMLU | **40.9** | 39.0 | in progress |
-| GSM8K-TR | being re-measured* | 61.3% | in progress |
+| GSM8K-TR | 59.7%* | **61.3%** | in progress |
 
-\* The first base measurement ran with a repetition penalty of 1.1 that is stored as a default in the base GGUF file.
-That setting penalises the repeated numbers a worked solution needs and pushed the base score close to zero. The
-measurement is being repeated without it; an early check on 100 problems puts the base model near 60%.
+\* Measured with repetition penalty 1.0. The base GGUF file stores a default of 1.1, which penalises the repeated
+numbers a worked solution needs and pushes the base score close to zero; set the penalty explicitly.
 
 Chat behaviour, measured with Transformers in 4-bit on 30 hand-written prompts, identity questions and 200 apostrophe
 prompts (one seed). v1 was the first chat version.
@@ -65,7 +64,7 @@ prompts (one seed). v1 was the first chat version.
   the answer is complete; the base model keeps going until the length limit.
 - v1 to v2 fixed identity (from "I am DeepSeek" to its own name) and cut answer length by a third without a measurable
   change on the other tests.
-- v2 is ahead of the base model on ARC-TR. The base model is ahead on HellaSwag-TR (8.7 points), TurkishMMLU (1.9) and
+- v2 is ahead of the base model on ARC-TR and slightly ahead on GSM8K-TR (1.6 points, within the margin of error). The base model is ahead on HellaSwag-TR (8.7 points), TurkishMMLU (1.9) and
   PIQA-TR (0.9). Part of the HellaSwag gap is likely a format effect: the test scores how naturally a model continues raw text, and a
   chat model is no longer tuned for that. The rest points to knowledge lost during chat training and is one of the targets
   for v3.
@@ -167,8 +166,7 @@ BF16 needs about 19 GB of GPU memory. With less, load it in 4-bit with bitsandby
 
 v3 is being measured on the same harness, plus the standard BİLGEM prompt format, a judged chat test across 13
 categories and a long-context test. Answering from documents and the general-knowledge gap against the base model are
-being worked on with new data. The base GSM8K-TR score is being re-measured. This note will be updated with those
-results.
+being worked on with new data. This note will be updated with those results.
 
 ## 7. Limitations
 

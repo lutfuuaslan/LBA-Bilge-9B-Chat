@@ -47,11 +47,10 @@ Aynı düzenek, aynı makine, her modelin Q8_0 GGUF dosyası.
 | HellaSwag-TR | **73,0** | 64,3 | sürüyor |
 | PIQA-TR | **74,3** | 73,4 | sürüyor |
 | TurkishMMLU | **40,9** | 39,0 | sürüyor |
-| GSM8K-TR | yeniden ölçülüyor* | %61,3 | sürüyor |
+| GSM8K-TR | %59,7* | **%61,3** | sürüyor |
 
-\* Base modelin ilk ölçümü, base GGUF dosyasına varsayılan olarak gömülü 1,1 tekrar cezasıyla yapıldı. Bu ayar, adım
-adım bir çözümün ihtiyaç duyduğu tekrarlanan sayıları cezalandırıyor ve base skorunu sıfıra yaklaştırdı. Ölçüm bu ayar
-olmadan tekrarlanıyor; 100 soruluk ilk kontrolde base model %60 civarında.
+\* Tekrar cezası 1,0 ile ölçüldü. Base GGUF dosyasında varsayılan olarak 1,1 kayıtlı; bu ayar adım adım çözümün
+ihtiyaç duyduğu tekrarlanan sayıları cezalandırıyor ve base skorunu sıfıra yaklaştırıyor. Cezayı açıkça 1,0 verin.
 
 Sohbet davranışı: Transformers, 4 bit; 30 elle yazılmış soru, kimlik soruları ve kesme işareti gerektiren 200 istem
 (tek tohum). v1 ilk sohbet sürümüdür.
@@ -67,7 +66,7 @@ Sohbet davranışı: Transformers, 4 bit; 30 elle yazılmış soru, kimlik sorul
   cevap tamamlanınca duruyor; base model uzunluk sınırına kadar yazmayı sürdürüyor.
 - v1'den v2'ye kimlik düzeldi ("Ben DeepSeek"ten kendi adına), cevap uzunluğu üçte bir kısaldı; diğer testlerde
   ölçülebilir bir değişiklik olmadı.
-- v2, ARC-TR'de base modelin önünde. Base model HellaSwag-TR'de (8,7 puan), TurkishMMLU'da (1,9) ve PIQA-TR'de (0,9)
+- v2, ARC-TR'de base modelin önünde, GSM8K-TR'de az farkla önde (1,6 puan, hata payı içinde). Base model HellaSwag-TR'de (8,7 puan), TurkishMMLU'da (1,9) ve PIQA-TR'de (0,9)
   önde. HellaSwag farkının bir kısmı muhtemelen biçimden kaynaklanıyor: test, modelin ham metni ne kadar doğal
   sürdürdüğünü ölçüyor ve bir sohbet modeli artık buna göre ayarlı değil. Kalan kısım sohbet eğitimi sırasında
   kaybedilen bilgiye işaret ediyor ve v3'ün hedeflerinden biri.
@@ -170,7 +169,7 @@ BF16 yaklaşık 19 GB GPU belleği ister. Daha azı varsa bitsandbytes ile 4 bit
 
 v3 aynı düzenekte ölçülüyor; buna ek olarak standart BİLGEM istem biçimi, 13 kategoride hakemli bir sohbet testi ve
 uzun bağlam testi uygulanıyor. Belgelerden cevap verme ve base modele göre genel bilgi açığı yeni verilerle
-çalışılıyor. Base modelin GSM8K-TR skoru yeniden ölçülüyor. Bu not, o sonuçlarla güncellenecek.
+çalışılıyor. Bu not, o sonuçlarla güncellenecek.
 
 ## 7. Sınırlar
 

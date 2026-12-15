@@ -48,7 +48,7 @@ Her modelin Q8_0 GGUF dosyası, aynı llama.cpp düzeneği ve aynı makine.
 | HellaSwag-TR | **73,0** | 64,3 | sürüyor |
 | PIQA-TR | **74,3** | 73,4 | sürüyor |
 | TurkishMMLU | **40,9** | 39,0 | sürüyor |
-| GSM8K-TR, 5 örnekli | yeniden ölçülüyor | %61,3 | sürüyor |
+| GSM8K-TR, 5 örnekli | %59,7 | **%61,3** | sürüyor |
 | Belgeler: cevabı bulma | **%48,0** | %33,5 | sürüyor |
 | Belgeler: kaynağı gösterme | **%39,2** | %1,5 | sürüyor |
 | Cevabını bitiriyor (30 soru) | 30'da 7 | 30'da 30 | sürüyor |

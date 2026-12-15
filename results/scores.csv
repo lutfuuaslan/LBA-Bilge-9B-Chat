@@ -1,3 +1,3 @@
 model,arc_tr,hellaswag_tr,piqa_tr,mmlu_tr,arc_tr_stderr,hellaswag_tr_stderr,piqa_tr_stderr,mmlu_tr_stderr,mc_avg,gsm8k_tr,ppl_chat_eval,finished_of_30
-Bilge-9B-base,46.0751,73.0373,74.3199,40.8889,1.4566,1.1261,1.0193,1.6397,58.58,,8.0404,4
+Bilge-9B-base,46.0751,73.0373,74.3199,40.8889,1.4566,1.1261,1.0193,1.6397,58.58,59.74,8.0404,4
 LBA-Bilge-9B-Chat,48.0375,64.2857,73.395,39.0,1.46,1.2159,1.031,1.6267,56.18,61.26,7.020145,30
